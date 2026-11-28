@@ -13,10 +13,10 @@ Your AI always proposes changes and asks before saving anything to your plan.
 ## Setup
 
 1. Install the plugin.
-2. Connect Boulie when prompted (in Claude, from the plugin's Connectors tab) and sign in with the email you use for Boulie.
+2. Connect Boulie when prompted (in Claude, from the plugin's Connectors tab). Sign in with your Boulie email, or create a Boulie account right there.
 3. Ask: "Help me set up my coaching in Boulie."
 
-The plugin uses Boulie's remote MCP server at `https://mcp.boulie.ai/mcp`. A Boulie account is required. Boulie provides training guidance, not medical advice.
+The plugin uses Boulie's remote MCP server at `https://mcp.boulie.ai/mcp`. You create your Boulie account when you connect, no app needed. Boulie provides training guidance, not medical advice.
 
 - Getting started: https://boulie.ai/getting-started/
 - Privacy: https://boulie.ai/privacy.html

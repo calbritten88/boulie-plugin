@@ -1,6 +1,6 @@
 {
   "name": "boulie",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Plan and review cycling and running training with Boulie. Skills that help your AI set up your coaching, run check-ins and change your plan safely.",
   "author": {
     "name": "Boulie AI",
@@ -18,5 +18,9 @@
     "training-plan"
   ],
   "icon": "assets/boulie-app-icon.png",
-  "privacyPolicyUrl": "https://boulie.ai/privacy.html"
+  "repository": "https://github.com/calbritten88/boulie-plugin",
+  "privacyPolicyUrl": "https://boulie.ai/privacy.html",
+  "termsOfServiceUrl": "https://boulie.ai/terms.html",
+  "supportUrl": "https://boulie.ai/getting-started/",
+  "documentationUrl": "https://boulie.ai/getting-started/"
 }
