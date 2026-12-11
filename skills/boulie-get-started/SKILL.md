@@ -17,7 +17,7 @@ Call `getCoachingContext` once. Read these before asking anything:
 
 - The onboarding state: new athlete (nothing yet) or goal set with no plan (goal exists, no plan). If there is no onboarding section, the athlete is not new: tell them in one line that they're already set up in Boulie and you'll pick up from their plan, then use the coaching-session skill.
 - The athlete's standing constraints: their weekly availability pattern and when it took effect. It already reflects their latest edits, so don't ask them to re-confirm it.
-- The athlete's anchors: FTP watts, threshold pace and max HR, with resolved ladders. These are the only basis for percentage targets.
+- The athlete's anchors: threshold power in watts, threshold pace and max HR, with resolved ladders. These are the only basis for percentage targets.
 - `capabilities`: the sport and intent vocabulary you will write with.
 
 **What empty means:** a missing anchor means Boulie doesn't have it, not that it's zero. Ask the athlete. If they don't know, plan on HR or RPE and say so. Never estimate an anchor and write targets against the estimate. An empty availability pattern means it hasn't been set: ask how many hours they have and on which days. Use a one-week exception in the dated plan. For a lasting change, confirm the exact weekday hours or recurring rides and save only those changes with setCoachingPreferences when available. The same tool sets weekly training-hours range and selected sports.
@@ -38,7 +38,7 @@ Restate the goal (title, date, priority) and get an explicit yes, then call `set
 
 ## 4. Save training references before any workout
 
-`buildWorkout` resolves every percentage target against the athlete's anchors, so save them first. When the athlete gives an FTP, threshold pace or max HR, restate the values, get a yes, and save them in a `recordReconciliation` call with `anchorUpdates` only. A test result they quote (for example a 20-minute power) can go in the same call as a `benchmarkUpdate`.
+`buildWorkout` resolves every percentage target against the athlete's anchors, so save them first. When the athlete gives a threshold power, threshold pace or max HR, restate the values, get a yes, and save them in a `recordReconciliation` call with `anchorUpdates` only. A test result they quote (for example a 20-minute power) can go in the same call as a `benchmarkUpdate`.
 
 ## 5. Agree the arc, then save the spine
 
@@ -62,7 +62,7 @@ Store only what they shared for coaching. No inferred traits, medical detail or 
 
 ## Finish
 
-Say what Boulie saved (goal, weeks, current-week sessions, record), using the versions and echoes the writes returned. Tell them where to see it, and that a fresh conversation can pick up from Boulie at any time.
+Say what Boulie saved (goal, weeks, current-week sessions, record), using the versions and confirmations the writes returned. Tell them where to see it, and that a fresh conversation can pick up from Boulie at any time.
 
 ## What Boulie can't do
 

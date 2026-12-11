@@ -41,7 +41,7 @@ A review is your coaching judgment of completed training. How you review, and wh
 - `notYetDue` marks today's sessions, which haven't necessarily happened yet.
 - Put figures under the standard keys (for example `workAvgWatts`, the average over the prescribed work only). Standard keys stay machine-readable, and Boulie computes intensity variance from them. Reasoning and caveats go in the evidence note, and `responseNote` carries why a decision follows, so later sessions see the reasoning as well as the conclusion.
 - Reuse an `operationId` only to retry the identical write after a timeout, never for a correction.
-- An FTP or other training-reference change, an athlete-model revision or a benchmark in the same call still needs the athlete's explicit yes to the specific values (step 4).
+- A threshold power or other training-reference change, an athlete-model revision or a benchmark in the same call still needs the athlete's explicit yes to the specific values (step 4).
 
 **What empty means:** when the frontier is current, no review is owed. Go straight to the question.
 
@@ -55,7 +55,7 @@ If the answer changes the plan, follow the plan-and-adjust skill.
 
 Before closing, check whether anything agreed should persist:
 
-- An anchor change, such as a new FTP. Propose the value with the reasoning, get explicit confirmation, then write it through `recordReconciliation` `anchorUpdates`.
+- An anchor change, such as a new threshold power. Propose the value with the reasoning, get explicit confirmation, then write it through `recordReconciliation` `anchorUpdates`.
 - A demonstrated best Boulie doesn't measure itself (a race time, a run test): write it as a benchmark, not prose. Benchmarks are queryable, compared against goal targets and shown to the athlete; the same number in athlete-model prose has to be re-read by every future session. Record the conditions, because a fatigued end-of-ride peak and a fresh test are not the same evidence. Goal progress marked `untested` means no benchmark exists yet: a reason to plan a test, not a lack of progress.
 - Durable new context (a new constraint, an injury the athlete wants factored in): propose an `athleteModel` revision and confirm it first.
 - A correction to a past judgment: pass the `judgmentId` from `getPlan` as `supersedes`.

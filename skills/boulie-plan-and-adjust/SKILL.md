@@ -7,7 +7,7 @@ description: Plan or change training in Boulie, from building a structured worko
 
 Boulie's plan is canonical: what the athlete trains from and sees in the app. Changes are negotiated in chat, then committed once, validated, with the athlete's explicit confirmation of the specific dates and values.
 
-The loop: **read, outline, confirm, build, commit, echo**.
+The loop: **read, outline, confirm, build, commit, report back**.
 
 ## 1. Read only what the decision needs
 
@@ -19,7 +19,7 @@ The loop: **read, outline, confirm, build, commit, echo**.
 
 ## 2. Outline in chat
 
-Propose the change compactly: each affected date, the session's purpose, its duration, and its targets in real units. Read watts and paces from the anchors' resolved ladders. Don't compute them in your head from a remembered FTP.
+Propose the change compactly: each affected date, the session's purpose, its duration, and its targets in real units. Read watts and paces from the anchors' resolved ladders. Don't compute them in your head from a remembered threshold power.
 
 - Pick one target basis per session. Rides use `power_pct` when the athlete has power, otherwise `hr_pct` or `rpe`. Runs use `pace_pct`, `pace_abs`, `hr_pct` or `rpe`.
 - `pace_pct` is a percentage of threshold **speed**: 100 is threshold pace and values above 100 are **faster**.
@@ -51,7 +51,7 @@ Check the preview `summary` reads as the agreed session (for example 3 sets of 4
 - For standing availability, recurring rides, weekly hours or selected sports, use `setCoachingPreferences` after the athlete confirms the exact changes.
 - A one-week exception (travel, illness) goes in the plan and that week's `weekNote`. A plan write never changes standing availability.
 
-## 6. Echo what was saved
+## 6. Report what was saved
 
 Compare the returned resolved units and `changes` list with what the athlete confirmed, then tell them the committed version and what Boulie actually saved.
 
