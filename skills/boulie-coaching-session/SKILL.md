@@ -13,9 +13,9 @@ Call `getCoachingContext`. It returns the goal, athlete context, anchors, the we
 
 **Which result is enough:**
 
-- `record.nextStep` present: planned sessions have passed without a review. It says what's owed. A natural opening is to ask how training has gone, then review it (step 2). It's a nudge, not a gate: if the athlete comes with something else, take that first.
+- A next step in the record is present: planned sessions have passed without a review. It says what's owed. A natural opening is to ask how training has gone, then review it (step 2). It's a nudge, not a gate: if the athlete comes with something else, take that first.
 - A review question ("how did my week go", "review my ride") is the review for those dates. Do step 2 for them.
-- `record.recentDelivery`: hours actually delivered against what was planned. Read it before setting any week's hours.
+- The record's recent delivery: hours actually delivered against what was planned. Read it before setting any week's hours.
 - For another week's full detail or full `weekNote`, use `getPlan`. For history (past judgments, reviews, why the plan changed, threshold readings), use `getCoachingRecord`: index, then list, then detail. The record nests block review, week review, session judgment, then the day's plan and ride, and each detail offers ready calls to walk down or back up.
 
 ## 2. Review what happened
@@ -25,7 +25,7 @@ A review is your coaching judgment of completed training. How you review, and wh
 **What you have to work with:**
 
 - **The plan as prescribed.** `getChangesSince` lists the sessions and weeks waiting for a review since the review frontier, each planned session with its `sessionId` and any `successCriteria`. `getPlan` has the full prescription.
-- **The completed work.** If the athlete has a device connected (a Wahoo or Hammerhead head unit), `getCompletedTraining` lays each day's planned sessions beside the completed activities, with measured time, power, NP, intensity factor, load, zone time, laps and the power curve, plus planned and completed totals for the range. Otherwise, or when it returns `available: false`, the evidence is whatever the athlete or another source connected to the conversation tells you.
+- **The completed work.** If the athlete has a device connected (a Wahoo or Hammerhead head unit), `getCompletedTraining` lays each day's planned sessions beside the completed activities, with measured time, power, NP, intensity factor, load, zone time, laps and the power curve, plus planned and completed totals for the range. Otherwise, or when it reports that no activities are available, the evidence is whatever the athlete or another source connected to the conversation tells you.
 - **The athlete's own account,** when they give one: how it felt, what got in the way, what they noticed. The data can't tell you this.
 
 **What it's for:** the review is recorded in Boulie's coaching record. Future coaching sessions read it back, and so does the athlete, to see how training has actually gone. So record what you concluded and why, in a form a later session can use.
