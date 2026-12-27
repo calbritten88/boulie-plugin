@@ -34,7 +34,7 @@ A review is your coaching judgment of completed training. How you review, and wh
 
 **Tool facts:**
 
-- `getCompletedTraining` takes up to 14 days per call. Activities are not paired with sessions and laps are not matched to steps. Quote its range `totals` rather than adding rides up yourself; `activitiesWithoutLoad` counts activities excluded from completed load, including rides without power or FTP.
+- `getCompletedTraining` takes up to 14 days per call. The coach matches activities to sessions and laps to steps. Quote the range `totals`. The `activitiesWithoutLoad` count includes rides excluded from completed load because measured power or a valid functional threshold power was missing.
 - For device evidence, use the activity's returned `qualityTier` and don't cite peak figures: Boulie measures device bests itself.
 - A session judgment uses the planned session’s `id` as `sessionId`. When the session has `successCriteria`, `criteriaResults` must answer each one once.
 - A date with two sessions has two efforts to judge separately (slot 1 is earlier).
