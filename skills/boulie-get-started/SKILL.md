@@ -24,11 +24,11 @@ Call `getCoachingContext` once. Read these before asking anything:
 
 ## 2. Understand recent training
 
-Call `getCompletedTraining` for the last 14 days. If the athlete has connected a device, it returns their rides with measured figures, which is enough to set a starting load.
+Call `getCompletedTraining` with `detail: "summary"` for the last 14 days. Use its totals and check `activitiesWithoutLoad` before interpreting load. If the athlete has connected a device, it returns their rides with measured figures, which is enough to set a starting load.
 
 If it reports that no activities are available, use whatever other evidence you have: an activity source connected to this conversation, or what the athlete tells you. A few weeks of summary figures (how often, how long, what kind) is enough. You don't need per-activity detail for onboarding. With no evidence source at all, ask about the last month: typical week, longest session, anything hard, any time off. That's a legitimate basis.
 
-If `getCompletedTraining` returns a `device` notice with a `connectUrl`, and the athlete rides with a Wahoo or Hammerhead head unit, offer that link once. It signs them in to their Devices page. Each completed ride then sits beside its planned session automatically, so future reviews need no copying of numbers.
+If `getCompletedTraining` returns a `device` notice with a `connectUrl`, and the athlete has a supported device, offer that link once. It signs them in to their Devices page. Each completed ride then sits beside its planned session automatically, so future reviews need no copying of numbers.
 
 ## 3. Agree and save the goal
 

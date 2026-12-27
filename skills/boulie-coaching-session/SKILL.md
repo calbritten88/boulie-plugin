@@ -24,8 +24,8 @@ A review is your coaching judgment of completed training. How you review, and wh
 
 **What you have to work with:**
 
-- **The plan as prescribed.** `getChangesSince` lists the sessions and weeks waiting for a review since the review frontier, each planned session with its `sessionId` and any `successCriteria`. `getPlan` has the full prescription.
-- **The completed work.** If the athlete has a device connected (a Wahoo or Hammerhead head unit), `getCompletedTraining` lays each day's planned sessions beside the completed activities, with measured time, power, NP, intensity factor, load, zone time, laps and the power curve, plus planned and completed totals for the range. Otherwise, or when it reports that no activities are available, the evidence is whatever the athlete or another source connected to the conversation tells you.
+- **Known dates.** Call `getCompletedTraining` once for the dates in question. It includes the plan, session IDs, success criteria, device activities and totals. Use `detail: "summary"` for weekly volume or load. For a session review use full detail (the default) for targets, zones, laps and bests. If you need omitted laps, pass the ride's `id` in `activityIds`. Show source attribution beside measurements.
+- **Outstanding reviews.** Use `getChangesSince` to find unreviewed work or the cursor when needed. Skip a separate plan read when the completed-training result has what you need. If device evidence is missing, check the `device` notice and use another connected source or the athlete's account.
 - **The athlete's own account,** when they give one: how it felt, what got in the way, what they noticed. The data can't tell you this.
 
 **What it's for:** the review is recorded in Boulie's coaching record. Future coaching sessions read it back, and so does the athlete, to see how training has actually gone. So record what you concluded and why, in a form a later session can use.
@@ -34,9 +34,9 @@ A review is your coaching judgment of completed training. How you review, and wh
 
 **Tool facts:**
 
-- `getCompletedTraining` takes up to 14 days per call. Activities are not paired with sessions and laps are not matched to steps. Quote its range `totals` rather than adding rides up yourself; `activitiesWithoutLoad` counts rides with no power, which the completed load leaves out.
-- For rides from `getCompletedTraining`, use `qualityTier` `device_power` and don't cite peak figures: Boulie measures device bests itself.
-- A session judgment cites its `sessionId`. When the session has `successCriteria`, `criteriaResults` must answer each one once.
+- `getCompletedTraining` takes up to 14 days per call. Activities are not paired with sessions and laps are not matched to steps. Quote its range `totals` rather than adding rides up yourself; `activitiesWithoutLoad` counts activities excluded from completed load, including rides without power or FTP.
+- For device evidence, use the activity's returned `qualityTier` and don't cite peak figures: Boulie measures device bests itself.
+- A session judgment uses the planned session’s `id` as `sessionId`. When the session has `successCriteria`, `criteriaResults` must answer each one once.
 - A date with two sessions has two efforts to judge separately (slot 1 is earlier).
 - `notYetDue` marks today's sessions, which haven't necessarily happened yet.
 - Put figures under the standard keys (for example `workAvgWatts`, the average over the prescribed work only). Standard keys stay machine-readable, and Boulie computes intensity variance from them. Reasoning and caveats go in the evidence note, and `responseNote` carries why a decision follows, so later sessions see the reasoning as well as the conclusion.
